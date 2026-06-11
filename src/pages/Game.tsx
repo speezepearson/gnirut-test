@@ -159,13 +159,14 @@ function Lobby({ state, token }: { state: GameState; token: string }) {
                 AI model
                 <select
                   value={state.model}
-                  onChange={(e) =>
+                  onChange={(e) => {
+                    setError(null);
                     updateSettings({
                       token,
                       model: e.target.value,
                       writingSeconds: state.writingSeconds,
-                    }).catch((err) => setError(errorMessage(err)))
-                  }
+                    }).catch((err) => setError(errorMessage(err)));
+                  }}
                 >
                   {MODELS.map((m) => (
                     <option key={m.id} value={m.id}>
@@ -183,6 +184,7 @@ function Lobby({ state, token }: { state: GameState; token: string }) {
                   defaultValue={state.writingSeconds}
                   key={state.writingSeconds}
                   onBlur={(e) => {
+                    setError(null);
                     const value = Number(e.target.value);
                     if (value !== state.writingSeconds) {
                       updateSettings({
@@ -197,9 +199,10 @@ function Lobby({ state, token }: { state: GameState; token: string }) {
             </div>
             <button
               className="primary"
-              onClick={() =>
-                startRound({ token }).catch((err) => setError(errorMessage(err)))
-              }
+              onClick={() => {
+                setError(null);
+                startRound({ token }).catch((err) => setError(errorMessage(err)));
+              }}
               disabled={state.players.length < 2}
             >
               Start a round
